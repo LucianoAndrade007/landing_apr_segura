@@ -40,3 +40,48 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build artifacts
+*.tgz
+*.tar.gz
+
+# Logs
+*.log
+logs/
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Optional npm cache directory
+.npm
+
+# ESLint cache
+.eslintcache
+
+# Parcel-bundler cache
+.cache
+.parcel-cache
+
+# Firebase
+.firebase/
+
+# Temporary favicon generation files
+src/create-favicon.html
+src/favicon-data.js
+src/generate-ico.js
+src/favicon-backup.ico
+
+# OS generated files
+*~
+.fuse_hidden*
+.nfs*

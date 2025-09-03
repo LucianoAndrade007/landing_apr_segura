@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <defs>
+    <linearGradient id="waterDrop16" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB"/>
+      <stop offset="50%" style="stop-color:#5BA3C7"/>
+      <stop offset="100%" style="stop-color:#2E86AB"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Gota de agua optimizada para 16x16 -->
+  <path d="M8 1 C10 3, 13 6, 13 10 C13 12.8, 10.8 15, 8 15 C5.2 15, 3 12.8, 3 10 C3 6, 6 3, 8 1 Z" 
+        fill="url(#waterDrop16)"/>
+  
+  <!-- Brillo simplificado -->
+  <ellipse cx="6.5" cy="5.5" rx="1.5" ry="2" fill="rgba(255,255,255,0.5)"/>
+</svg>

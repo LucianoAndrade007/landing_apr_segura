@@ -1,0 +1,601 @@
+<!-- Agua Potable Landing Page -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "APR Segura",
+  "description": "Sistema completo para administración de Agua Potable Rural en Chile. Gestión de socios, lecturas, facturación y pagos.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CLP",
+    "description": "Consulta gratuita"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "APR Segura",
+    "url": "https://aprsegura.cl",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+56962206316",
+      "contactType": "sales",
+      "email": "contacto@aprsegura.cl",
+      "areaServed": "CL",
+      "availableLanguage": "Spanish"
+    }
+  },
+  "featureList": [
+    "Gestión de socios APR",
+    "Lecturas automatizadas de medidores",
+    "Facturación especializada para APR",
+    "Sistema de pagos seguros",
+    "Reportes para SISS y municipalidades",
+    "Backup automático"
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Agua Potable Rural, APR, Cooperativas de agua"
+  }
+}
+</script>
+
+<div class="agua-potable-landing">
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section bg-gradient-primary">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-text fade-in-up">
+            <h1 class="hero-title">
+              <span class="text-white">APR Segura</span>
+              Sistema de Administración de Agua Potable Rural
+            </h1>
+            <p class="hero-subtitle text-white">
+              La solución más completa y segura para la gestión de Agua Potable Rural.
+              Controle lecturas, facturación, pagos y operaciones de su APR con total confianza.
+            </p>
+            <div class="hero-buttons">
+              <button class="btn btn-outline-light btn-lg" (click)="scrollToFeatures()">
+                <i class="fas fa-info-circle me-2"></i>
+                Conocer Más
+              </button>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="hero-graphic">
+              <div class="hero-image-container">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&auto=format" 
+                     alt="Dashboard sistema APR Segura para administración de agua potable rural" 
+                     class="hero-main-image"
+                     loading="lazy">
+                <div class="hero-overlay">
+                  <div class="overlay-content">
+                    <i class="fas fa-tint hero-icon"></i>
+                    <div class="overlay-text">Sistema Completo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="water-drop-animation"></div>
+              <div class="water-drop-animation"></div>
+              <div class="water-drop-animation"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Features Section -->
+    <section id="caracteristicas-apr" class="features-section py-6">
+      <div class="container">
+        <div class="section-header text-center fade-in-up">
+          <h2 class="section-title">¿Por qué elegir APR Segura para su Agua Potable Rural?</h2>
+          <p class="section-subtitle text-muted">
+            La plataforma más confiable y completa para la administración de <span class="text-nowrap">Agua Potable Rural en Chile</span>
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" *ngFor="let feature of features">
+            <div class="feature-card card h-100">
+              <div class="feature-icon">
+                <i [class]="feature.icon"></i>
+              </div>
+              <h4 class="feature-title">{{ feature.title }}</h4>
+              <p class="feature-description text-muted">{{ feature.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Visual Gallery Section -->
+    <section id="sistema-accion" class="visual-gallery-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">APR Segura en Acción - Gestión Integral</h2>
+          <p class="section-subtitle">
+            Descubra cómo APR Segura transforma la gestión de su Agua Potable Rural
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&auto=format" 
+                   alt="Sistema de monitoreo en tiempo real para control de operaciones APR" class="gallery-image" loading="lazy">
+              <div class="gallery-overlay" [class.expanded]="isGalleryExpanded(0)">
+                <h4>Sistema de Monitoreo</h4>
+                <p>Control en tiempo real de todas las operaciones</p>
+              </div>
+              <button class="btn btn-sm btn-primary gallery-btn-mobile d-md-none" (click)="toggleGalleryDetails(0)">
+                <i class="fas fa-{{ isGalleryExpanded(0) ? 'eye-slash' : 'eye' }} me-1"></i>
+                {{ isGalleryExpanded(0) ? 'Ver menos' : 'Ver más' }}
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop&auto=format" 
+                   alt="Medidores inteligentes para gestión precisa de agua potable rural" class="gallery-image" loading="lazy">
+              <div class="gallery-overlay" [class.expanded]="isGalleryExpanded(1)">
+                <h4>Medidores Inteligentes</h4>
+                <p>Tecnología avanzada para medición precisa</p>
+              </div>
+              <button class="btn btn-sm btn-primary gallery-btn-mobile d-md-none" (click)="toggleGalleryDetails(1)">
+                <i class="fas fa-{{ isGalleryExpanded(1) ? 'eye-slash' : 'eye' }} me-1"></i>
+                {{ isGalleryExpanded(1) ? 'Ver menos' : 'Ver más' }}
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&auto=format" 
+                   alt="Análisis de datos y business intelligence para toma de decisiones en APR" class="gallery-image" loading="lazy">
+              <div class="gallery-overlay" [class.expanded]="isGalleryExpanded(2)">
+                <h4>Análisis de Datos</h4>
+                <p>Análisis profundo para toma de decisiones</p>
+              </div>
+              <button class="btn btn-sm btn-primary gallery-btn-mobile d-md-none" (click)="toggleGalleryDetails(2)">
+                <i class="fas fa-{{ isGalleryExpanded(2) ? 'eye-slash' : 'eye' }} me-1"></i>
+                {{ isGalleryExpanded(2) ? 'Ver menos' : 'Ver más' }}
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop&auto=format" 
+                   alt="Aplicación móvil APR Segura para gestión desde cualquier lugar" class="gallery-image" loading="lazy">
+              <div class="gallery-overlay" [class.expanded]="isGalleryExpanded(3)">
+                <h4>Aplicación Móvil</h4>
+                <p>Gestión desde cualquier lugar y momento</p>
+              </div>
+              <button class="btn btn-sm btn-primary gallery-btn-mobile d-md-none" (click)="toggleGalleryDetails(3)">
+                <i class="fas fa-{{ isGalleryExpanded(3) ? 'eye-slash' : 'eye' }} me-1"></i>
+                {{ isGalleryExpanded(3) ? 'Ver menos' : 'Ver más' }}
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=600&h=400&fit=crop&auto=format" 
+                   alt="Portal del cliente para consultas y pagos online de servicios APR" class="gallery-image" loading="lazy">
+              <div class="gallery-overlay" [class.expanded]="isGalleryExpanded(4)">
+                <h4>Experiencia del Cliente</h4>
+                <p>Portal intuitivo para consultas y pagos</p>
+              </div>
+              <button class="btn btn-sm btn-primary gallery-btn-mobile d-md-none" (click)="toggleGalleryDetails(4)">
+                <i class="fas fa-{{ isGalleryExpanded(4) ? 'eye-slash' : 'eye' }} me-1"></i>
+                {{ isGalleryExpanded(4) ? 'Ver menos' : 'Ver más' }}
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop&auto=format" 
+                   alt="Infraestructura tecnológica robusta y escalable para sistemas APR" class="gallery-image" loading="lazy">
+              <div class="gallery-overlay" [class.expanded]="isGalleryExpanded(5)">
+                <h4>Tecnología Robusta</h4>
+                <p>Infraestructura confiable y escalable</p>
+              </div>
+              <button class="btn btn-sm btn-primary gallery-btn-mobile d-md-none" (click)="toggleGalleryDetails(5)">
+                <i class="fas fa-{{ isGalleryExpanded(5) ? 'eye-slash' : 'eye' }} me-1"></i>
+                {{ isGalleryExpanded(5) ? 'Ver menos' : 'Ver más' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Statistics Section -->
+    <section id="estadisticas" class="stats-section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6" *ngFor="let stat of statistics">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i [class]="stat.icon"></i>
+              </div>
+              <div class="stat-content">
+                <h3 class="stat-number">{{ stat.value }}</h3>
+                <p class="stat-label">{{ stat.label }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Dashboard Preview Section -->
+    <section id="panel-control" class="dashboard-preview-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Panel de Control Intuitivo para APR</h2>
+          <p class="section-subtitle">
+            Supervise todas las operaciones desde un panel centralizado
+          </p>
+        </div>
+        <div class="dashboard-mockup">
+          <div class="mockup-header">
+            <div class="mockup-buttons">
+              <span class="mockup-btn red"></span>
+              <span class="mockup-btn yellow"></span>
+              <span class="mockup-btn green"></span>
+            </div>
+            <div class="mockup-title">APR Segura - Gestión de APR</div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-sidebar">
+              <div class="mockup-menu-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Monitor</span>
+              </div>
+              <div class="mockup-menu-item">
+                <i class="fas fa-users"></i>
+                <span>Usuarios</span>
+              </div>
+              <div class="mockup-menu-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Lecturas</span>
+              </div>
+              <div class="mockup-menu-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Pagos</span>
+              </div>
+              <div class="mockup-menu-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reportes</span>
+              </div>
+            </div>
+            <div class="mockup-main">
+              <div class="mockup-cards">
+                <div class="mockup-card">
+                  <div class="mockup-card-header">
+                    <i class="fas fa-users text-primary"></i>
+                    <span>Usuarios Activos</span>
+                  </div>
+                  <div class="mockup-card-value">1,247</div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-card-header">
+                    <i class="fas fa-tint text-info"></i>
+                    <span>Consumo Mensual</span>
+                  </div>
+                  <div class="mockup-card-value">15,680 m³</div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-card-header">
+                    <i class="fas fa-dollar-sign text-success"></i>
+                    <span>Recaudación</span>
+                  </div>
+                  <div class="mockup-card-value">$2,450,000</div>
+                </div>
+              </div>
+              <div class="mockup-chart">
+                <div class="chart-placeholder">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Gráfico de Consumo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Modules Section -->
+    <section id="modulos-apr" class="modules-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Módulos Especializados para Administración de APR</h2>
+          <p class="section-subtitle">
+            Administre todos los aspectos de su APR con módulos especializados y seguros
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" *ngFor="let module of modules">
+            <div class="module-card">
+              <div class="module-header">
+                <div class="module-icon">
+                  <i [class]="module.icon"></i>
+                </div>
+                <h4 class="module-title">{{ module.title }}</h4>
+              </div>
+              <ul class="module-features">
+                <li *ngFor="let feature of module.features">
+                  <i class="fas fa-check"></i>
+                  {{ feature }}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Benefits Section -->
+    <section id="beneficios-apr" class="benefits-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="benefits-content">
+              <h2 class="benefits-title">
+                Beneficios de APR Segura para su Organización
+              </h2>
+              <p class="benefits-description">
+                Optimice la gestión de su APR con tecnología moderna, segura
+                y herramientas especializadas para Agua Potable Rural.
+              </p>
+              <div class="benefits-list">
+                <div class="benefit-item" *ngFor="let benefit of benefits">
+                  <div class="benefit-icon">
+                    <i [class]="benefit.icon"></i>
+                  </div>
+                  <div class="benefit-content">
+                    <h5 class="benefit-title">{{ benefit.title }}</h5>
+                    <p class="benefit-description">{{ benefit.description }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="benefits-visual">
+              <div class="benefits-image-container">
+                <img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?w=800&h=600&fit=crop&auto=format" 
+                     alt="Sistema completo de distribución de agua potable rural con gestión integral APR" 
+                     class="benefits-main-image"
+                     loading="lazy">
+                <div class="benefits-overlay">
+                  <div class="water-system-graphic">
+                    <div class="water-system-flow">
+                      <!-- Estanque de Agua -->
+                      <div class="water-tank">
+                        <div class="tank-icon">
+                          <i class="fas fa-water"></i>
+                          <div class="water-level-tank">
+                            <div class="water-fill-tank"></div>
+                            <div class="water-waves"></div>
+                          </div>
+                        </div>
+                        <span>Estanque APR</span>
+                      </div>
+                      
+                      <!-- Tubería 1: Tanque -> Llave -->
+                      <div class="water-path path-1">
+                        <div class="pipe-line"></div>
+                        <div class="flow-indicator"></div>
+                      </div>
+                      
+                      <!-- Llave de Agua -->
+                      <div class="water-tap">
+                        <i class="fas fa-faucet"></i>
+                        <span>Control</span>
+                      </div>
+                      
+                      <!-- Tubería 2: Llave -> Casa -->
+                      <div class="water-path path-2">
+                        <div class="pipe-line"></div>
+                        <div class="flow-indicator delay-2"></div>
+                      </div>
+                      
+                      <!-- Casa -->
+                      <div class="house-container">
+                        <i class="fas fa-home"></i>
+                        <div class="water-level">
+                          <div class="water-fill"></div>
+                        </div>
+                        <span>Hogar Abastecido</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- CTA Section -->
+    <section id="contacto-apr" class="cta-section bg-gradient-secondary py-6">
+      <div class="container">
+        <div class="cta-content text-center fade-in-up">
+          <h2 class="cta-title text-white">¿Listo para transformar la gestión de su APR?</h2>
+          <p class="cta-description text-white">
+            Comience a utilizar APR Segura y transforme la gestión de su
+            Agua Potable Rural con la máxima seguridad y eficiencia.
+          </p>
+          <div class="cta-buttons">
+            <button class="btn btn-outline-light btn-lg" (click)="openContactModal()">
+              <i class="fas fa-envelope me-2"></i>
+              Contáctanos
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Footer -->
+    <footer id="pie-pagina" class="footer-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="footer-brand">
+              <h5 class="brand-name">APR Segura</h5>
+              <p class="brand-description">
+                Sistema de Administración de Agua Potable Rural.
+                La solución más segura y confiable para APR en Chile.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-2">
+            <h6 class="footer-title">Producto</h6>
+            <ul class="footer-links">
+              <li><a href="#caracteristicas-apr">Características</a></li>
+              <li><a href="#modulos-apr">Módulos</a></li>
+              <li><a href="#contacto-apr">Contacto</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2">
+            <h6 class="footer-title">Recursos</h6>
+            <ul class="footer-links">
+              <li><a href="#documentation">Documentación</a></li>
+              <li><a href="#support">Soporte</a></li>
+              <li><a href="#training">Capacitación</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h6 class="footer-title">Contacto</h6>
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>contacto&#64;aprsegura.cl</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+56 9 6220 6316</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Valdivia, Chile</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr class="footer-divider">
+        <div class="footer-bottom">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <p class="copyright">
+                &copy; 2025 APR Segura. Todos los derechos reservados.
+              </p>
+            </div>
+            <div class="col-md-6">
+              <div class="footer-social">
+                <a href="#" class="social-link">
+                  <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="social-link">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link">
+                  <i class="fab fa-facebook"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    
+    <!-- Modal de Contacto -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-gradient-primary text-white">
+            <h5 class="modal-title" id="contactModalLabel">
+              <i class="fas fa-envelope me-2"></i>
+              Contacta APR Segura
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmitContact()">
+              <div class="mb-3">
+                <label for="firstName" class="form-label">Nombre completo *</label>
+                <input type="text" class="form-control" id="firstName" formControlName="firstName" required>
+                <div *ngIf="contactForm.get('firstName')?.invalid && contactForm.get('firstName')?.touched" class="text-danger small">
+                  Nombre completo es requerido
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico *</label>
+                <input type="email" class="form-control" id="email" formControlName="email" required>
+                <div *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" class="text-danger small">
+                  <span *ngIf="contactForm.get('email')?.errors?.['required']">Correo electrónico es requerido</span>
+                  <span *ngIf="contactForm.get('email')?.errors?.['email']">Correo electrónico debe tener un formato válido</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="phone" class="form-label">Teléfono</label>
+                  <input type="tel" class="form-control" id="phone" formControlName="phone" placeholder="+56 9 1234 5678">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="company" class="form-label">APR/Empresa</label>
+                  <input type="text" class="form-control" id="company" formControlName="company" placeholder="Nombre de su APR">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="region" class="form-label">Región *</label>
+                <select class="form-select" id="region" formControlName="region" required>
+                  <option value="">Seleccione su región</option>
+                  <option value="arica-parinacota">Arica y Parinacota</option>
+                  <option value="tarapaca">Tarapacá</option>
+                  <option value="antofagasta">Antofagasta</option>
+                  <option value="atacama">Atacama</option>
+                  <option value="coquimbo">Coquimbo</option>
+                  <option value="valparaiso">Valparaíso</option>
+                  <option value="metropolitana">Metropolitana</option>
+                  <option value="ohiggins">O'Higgins</option>
+                  <option value="maule">Maule</option>
+                  <option value="nuble">Ñuble</option>
+                  <option value="biobio">Biobío</option>
+                  <option value="araucania">La Araucanía</option>
+                  <option value="los-rios">Los Ríos</option>
+                  <option value="los-lagos">Los Lagos</option>
+                  <option value="aysen">Aysén</option>
+                  <option value="magallanes">Magallanes</option>
+                </select>
+                <div *ngIf="contactForm.get('region')?.invalid && contactForm.get('region')?.touched" class="text-danger small">
+                  Región es requerida
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Mensaje</label>
+                <textarea class="form-control" id="message" formControlName="message" rows="4" 
+                          placeholder="Cuéntenos sobre su APR y cómo podemos ayudarle..."></textarea>
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="terms" formControlName="terms" required>
+                <label class="form-check-label" for="terms">
+                  Acepto recibir información comercial sobre APR Segura *
+                </label>
+                <div *ngIf="contactForm.get('terms')?.invalid && contactForm.get('terms')?.touched" class="text-danger small">
+                  Debe aceptar los términos
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" (click)="onSubmitContact()" [disabled]="!contactForm.valid || isSubmitting">
+              <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+              <i class="fas fa-paper-plane me-2" *ngIf="!isSubmitting"></i>
+              {{ isSubmitting ? 'Enviando...' : 'Enviar Consulta' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

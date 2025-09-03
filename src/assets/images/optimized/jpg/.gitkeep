@@ -1,0 +1,4 @@
+# JPG optimized images  
+# Fallback format for browsers that don't support WebP
+# Compress with tools like imagemin-jpeg
+# Quality: 85-90% for best balance

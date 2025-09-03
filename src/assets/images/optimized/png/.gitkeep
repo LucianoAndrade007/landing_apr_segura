@@ -1,0 +1,4 @@
+# PNG optimized images
+# Use for images requiring transparency
+# Compress with tools like imagemin-pngquant
+# Consider WebP with alpha channel instead

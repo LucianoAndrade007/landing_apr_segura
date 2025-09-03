@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://aprsegura.cl/sitemap.xml
+
+# Specific rules for search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Block access to sensitive areas
+Disallow: /api/
+Disallow: /admin/
+Disallow: /*.json$
+Disallow: /assets/temp/
+
+# Allow important files
+Allow: /favicon.ico
+Allow: /favicon.svg
+Allow: /sitemap.xml
